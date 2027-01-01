@@ -62,7 +62,10 @@ function cadrer() {
   const haut = $('header').offsetHeight; $('#titre').style.top = haut + 6 + 'px'; $('#nord').style.top = haut + (t ? 52 : 6) + 'px';
   lg.style.bottom = t ? bas + 16 + 'px' : '';
   document.querySelector('.leaflet-bottom.leaflet-right').style.bottom = (t ? bas + 16 : 8) + 'px';
-  if (E.sel === null) carte.fitBounds(BORNES, { paddingTopLeft: t ? [4, haut + 75] : [250, 130], paddingBottomRight: t ? [4, bas + lg.offsetHeight + 20] : [30, bas + 20], animate: false });
+  // petit écran : les marges ne prennent jamais plus de 70 % de la hauteur, sinon la carte zoome trop
+  const m = (h, b) => { const k = Math.min(1, innerHeight * .7 / (h + b)); return [h * k, b * k]; };
+  const [mh, mb] = t ? m(haut + 75, bas + lg.offsetHeight + 20) : m(130, bas + 20);
+  if (E.sel === null) carte.fitBounds(BORNES, { paddingTopLeft: [t ? 4 : 250, mh], paddingBottomRight: [t ? 4 : 30, mb], animate: false });
   else carte.fitBounds(polys[E.sel].getBounds(), { maxZoom: 10, paddingTopLeft: t ? [40, 120] : [260, 140], paddingBottomRight: t ? [40, Math.round(innerHeight * .52) + 60] : [430, bas + 40], animate: false });
 }
 function choisir(i) {
