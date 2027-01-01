@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Atlas interactif du paludisme par district sanitaire en Côte d'Ivoire, 2020 et 2024. Données officielles du ministère de la Santé. BAH Oulai Hénoc Monloua, GéoTik.">
+<title>Atlas du paludisme en Côte d'Ivoire, 2020 et 2024</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="carte"></div>
+<header>
+  <img id="logo" alt="GéoTik">
+  <label class="chercher"><input id="s-district" list="liste-districts" placeholder="Chercher un district sanitaire" autocomplete="off"><datalist id="liste-districts"></datalist></label>
+  <nav><button data-page="liste">Tableau</button><button data-page="methode">Méthode</button><button data-page="telecharger" class="fort">Télécharger</button></nav>
+</header>
+<h1 id="titre"></h1>
+<div id="nord" aria-hidden="true"><span>▲</span>N</div>
+<div id="legende" class="blanc"></div>
+<div id="bas" class="blanc">
+  <div id="annees"><button data-a="20">2020</button><button data-a="24">2024</button></div>
+  <div id="themes"><button data-t="inc">Incidence</button><button data-t="evo">Évolution des cas</button><button data-t="cas">Nombre de cas</button><button data-t="sp">Prévention (SP3)</button></div>
+</div>
+<aside id="fiche" class="blanc" hidden></aside>
+<dialog id="fenetre"><div class="tete"><b></b><button class="x" aria-label="Fermer">✕</button></div><div class="corps"></div></dialog>
+<div id="etat" role="status"></div>
+<script src="lib/leaflet.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="data/donnees.js"></script>
+<script src="data/fichiers.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/textes.js"></script>
+<script src="js/dessin.js"></script>
+<script src="js/exports.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>
