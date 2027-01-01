@@ -58,9 +58,11 @@ function fiche() {
 function cadrer() {
   carte.invalidateSize();
   const t = tel(), bas = $('#bas').offsetHeight, lg = $('#legende');
+  // le menu passe sur plusieurs lignes au téléphone : titre et nord se placent juste dessous
+  const haut = $('header').offsetHeight; $('#titre').style.top = haut + 6 + 'px'; $('#nord').style.top = haut + (t ? 52 : 6) + 'px';
   lg.style.bottom = t ? bas + 16 + 'px' : '';
   document.querySelector('.leaflet-bottom.leaflet-right').style.bottom = (t ? bas + 16 : 8) + 'px';
-  if (E.sel === null) carte.fitBounds(BORNES, { paddingTopLeft: t ? [4, 190] : [250, 130], paddingBottomRight: t ? [4, bas + lg.offsetHeight + 20] : [30, bas + 20], animate: false });
+  if (E.sel === null) carte.fitBounds(BORNES, { paddingTopLeft: t ? [4, haut + 75] : [250, 130], paddingBottomRight: t ? [4, bas + lg.offsetHeight + 20] : [30, bas + 20], animate: false });
   else carte.fitBounds(polys[E.sel].getBounds(), { maxZoom: 10, paddingTopLeft: t ? [40, 120] : [260, 140], paddingBottomRight: t ? [40, Math.round(innerHeight * .52) + 60] : [430, bas + 40], animate: false });
 }
 function choisir(i) {
